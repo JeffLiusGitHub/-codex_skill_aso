@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
 Generate iPhone device frame template PNG.
-Output: assets/device_frame.png — standalone device image (not positioned on canvas).
+Output: ../assets/device_frame.png — standalone device image (not positioned on canvas).
 compose.py positions this dynamically based on text height.
 """
 
+import os
 from PIL import Image, ImageDraw, ImageChops
 
 # ── Device dimensions ───────────────────────────────────────────────
@@ -84,7 +85,7 @@ def generate():
         radius=2, fill=btn_color,
     )
 
-    out = "assets/device_frame.png"
+    out = os.path.join(os.path.dirname(__file__), "..", "assets", "device_frame.png")
     frame.save(out, "PNG")
     print(f"✓ {out} ({DEVICE_W}×{DEVICE_H})")
     print(f"  BEZEL={BEZEL}, SCREEN_W={SCREEN_W}, SCREEN_H={SCREEN_H}")
